@@ -39,7 +39,7 @@ export function Navbar() {
             ))}
             <Link
               to="/services"
-              className="bg-stone-900 text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-stone-800 transition-all"
+              className="bg-stone-900 text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-stone-800 active:bg-stone-700 transition-all min-h-[44px] flex items-center justify-center"
             >
               Service Times
             </Link>
@@ -47,8 +47,12 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="p-2 text-stone-600">
-              {isOpen ? <X /> : <Menu />}
+            <button 
+              onClick={() => setIsOpen(!isOpen)} 
+              className="p-3 text-stone-600 hover:bg-stone-100 rounded-lg transition-colors active:bg-stone-200"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
@@ -59,14 +63,17 @@ export function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-white border-b border-stone-200 px-4 py-6 space-y-4"
+          className="md:hidden bg-white border-b border-stone-200 px-4 py-6 space-y-2"
         >
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
               onClick={() => setIsOpen(false)}
-              className="block text-lg font-medium text-stone-600"
+              className={cn(
+                "block text-lg font-medium py-3 px-4 rounded-lg transition-colors active:bg-stone-100",
+                location.pathname === link.path ? "bg-stone-100 text-stone-900" : "text-stone-600 hover:bg-stone-50"
+              )}
             >
               {link.name}
             </Link>
@@ -74,7 +81,7 @@ export function Navbar() {
           <Link
             to="/services"
             onClick={() => setIsOpen(false)}
-            className="block w-full text-center bg-stone-900 text-white py-3 rounded-xl font-medium"
+            className="block w-full text-center bg-stone-900 text-white py-4 rounded-xl font-medium mt-4 active:bg-stone-800 transition-colors"
           >
             Service Times
           </Link>
@@ -101,25 +108,25 @@ export function Footer() {
           <div>
             <h4 className="font-serif text-lg font-bold text-stone-900 mb-6">Quick Links</h4>
             <ul className="space-y-4 text-stone-500">
-              <li><Link to="/" className="hover:text-stone-900 transition-colors">Home</Link></li>
-              <li><Link to="/history" className="hover:text-stone-900 transition-colors">Our Story</Link></li>
-              <li><Link to="/donations" className="hover:text-stone-900 transition-colors">Donations</Link></li>
+              <li><Link to="/" className="hover:text-stone-900 active:text-stone-700 transition-colors inline-block py-1">Home</Link></li>
+              <li><Link to="/history" className="hover:text-stone-900 active:text-stone-700 transition-colors inline-block py-1">Our Story</Link></li>
+              <li><Link to="/donations" className="hover:text-stone-900 active:text-stone-700 transition-colors inline-block py-1">Donations</Link></li>
             </ul>
           </div>
           <div>
             <h4 className="font-serif text-lg font-bold text-stone-900 mb-6">Follow Us</h4>
             <div className="flex gap-4">
-              <a href="#" className="p-2 bg-white rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 transition-all shadow-sm"><Facebook size={20} /></a>
-              <a href="#" className="p-2 bg-white rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 transition-all shadow-sm"><Instagram size={20} /></a>
-              <a href="#" className="p-2 bg-white rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 transition-all shadow-sm"><Youtube size={20} /></a>
+              <a href="#" className="p-3 bg-white rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 active:bg-stone-50 transition-all shadow-sm min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Facebook"><Facebook size={20} /></a>
+              <a href="#" className="p-3 bg-white rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 active:bg-stone-50 transition-all shadow-sm min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Instagram"><Instagram size={20} /></a>
+              <a href="#" className="p-3 bg-white rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 active:bg-stone-50 transition-all shadow-sm min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="YouTube"><Youtube size={20} /></a>
             </div>
           </div>
         </div>
         <div className="border-t border-stone-200 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-stone-400 text-sm">
           <p>© 2024 St Thomas Community Church. All rights reserved.</p>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-stone-600">Privacy Policy</a>
-            <a href="#" className="hover:text-stone-600">Terms of Service</a>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-stone-600 active:text-stone-800 transition-colors py-2">Privacy Policy</a>
+            <a href="#" className="hover:text-stone-600 active:text-stone-800 transition-colors py-2">Terms of Service</a>
           </div>
         </div>
       </div>

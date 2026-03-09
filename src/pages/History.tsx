@@ -6,7 +6,7 @@ export default function HistoryPage() {
   return (
     <div className="pt-24 pb-24">
       <div className="max-w-5xl mx-auto px-4">
-        <Link to="/" className="inline-flex items-center gap-2 text-stone-500 hover:text-stone-900 transition-colors mb-12">
+        <Link to="/" className="inline-flex items-center gap-2 text-stone-500 hover:text-stone-900 active:text-stone-700 transition-colors mb-12 py-2 px-3 -ml-3 rounded-lg hover:bg-stone-50 active:bg-stone-100 min-h-[44px]">
           <ArrowLeft size={20} /> Back to Home
         </Link>
 
@@ -28,6 +28,8 @@ export default function HistoryPage() {
               alt="Malayattoor Church on Hilltop"
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 

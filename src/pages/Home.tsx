@@ -13,6 +13,8 @@ export default function Home() {
             alt="Church Interior"
             className="w-full h-full object-cover opacity-50"
             referrerPolicy="no-referrer"
+            fetchpriority="high"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-stone-900/40 via-transparent to-stone-900/80" />
         </div>
@@ -49,13 +51,13 @@ export default function Home() {
           >
             <Link
               to="/history"
-              className="bg-white text-stone-900 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold hover:bg-stone-100 transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+              className="bg-white text-stone-900 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold hover:bg-stone-100 active:bg-stone-200 transition-all flex items-center justify-center gap-2 text-sm sm:text-base min-h-[48px]"
             >
               Learn Our Story <ArrowRight size={18} />
             </Link>
             <a
               href="#services"
-              className="bg-transparent border border-white/30 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold hover:bg-white/10 transition-all backdrop-blur-sm text-sm sm:text-base"
+              className="bg-transparent border border-white/30 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold hover:bg-white/10 active:bg-white/20 transition-all backdrop-blur-sm text-sm sm:text-base min-h-[48px]"
             >
               View Service Times
             </a>
@@ -123,6 +125,8 @@ export default function Home() {
                   alt="Community Gathering"
                   className="w-full h-full object-contain"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="absolute -bottom-6 -left-4 sm:-bottom-8 sm:-left-8 bg-stone-900 text-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl hidden md:block max-w-xs shadow-xl">
@@ -275,10 +279,10 @@ export default function Home() {
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl mb-6 sm:mb-8">Ready to take the next step?</h2>
           <p className="text-stone-400 text-base sm:text-lg mb-8 sm:mb-12 px-2">Whether you're visiting for the first time or looking for a place to call home, we'd love to meet you.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/services" className="bg-white text-stone-900 px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold hover:bg-stone-100 transition-all text-sm sm:text-base">
+            <Link to="/services" className="bg-white text-stone-900 px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold hover:bg-stone-100 active:bg-stone-200 transition-all text-sm sm:text-base min-h-[48px] flex items-center justify-center">
               View Service Times
             </Link>
-            <Link to="/history" className="bg-transparent border border-white/30 px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold hover:bg-white/10 transition-all text-sm sm:text-base">
+            <Link to="/history" className="bg-transparent border border-white/30 px-8 sm:px-10 py-3 sm:py-4 rounded-full font-bold hover:bg-white/10 active:bg-white/20 transition-all text-sm sm:text-base min-h-[48px] flex items-center justify-center">
               Learn Our Story
             </Link>
           </div>
