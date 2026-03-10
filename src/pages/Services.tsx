@@ -37,7 +37,7 @@ export default function ServicesPage() {
           <div className="mb-20">
             <h2 className="font-serif text-4xl text-stone-900 mb-8 flex items-center gap-4">
               <Calendar className="text-stone-700" size={36} />
-              Worship Services
+              Worship Service
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
               <div className="bg-white rounded-2xl p-8 border border-stone-200 shadow-sm">
